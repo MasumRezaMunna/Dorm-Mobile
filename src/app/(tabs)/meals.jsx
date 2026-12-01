@@ -310,7 +310,7 @@ export default function MealsTabScreen() {
 
       {/* Header with Month Navigator */}
       <View style={styles.header}>
-        <View>
+        <View style={styles.headerTextCol}>
           <Text style={styles.headerTitle}>Meals & Dining</Text>
           <Text style={styles.headerSubtitle}>
             Lunch & Dinner management • {getMonthName(selectedMonth)} {selectedYear}
@@ -323,7 +323,7 @@ export default function MealsTabScreen() {
             <Ionicons name="chevron-back" size={18} color="#34d399" />
           </TouchableOpacity>
           <View style={styles.monthLabelBox}>
-            <Text style={styles.monthLabelText}>
+            <Text style={styles.monthLabelText} numberOfLines={1}>
               {getMonthName(selectedMonth).slice(0, 3)} {selectedYear}
             </Text>
           </View>
@@ -1179,6 +1179,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 10,
+  },
+  headerTextCol: {
+    flex: 1,
+    minWidth: 0,
   },
   headerTitle: {
     fontSize: 22,
@@ -1194,6 +1199,7 @@ const styles = StyleSheet.create({
   monthControls: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 0,
     backgroundColor: Colors.dark.surface,
     borderRadius: 20,
     borderWidth: 1,
